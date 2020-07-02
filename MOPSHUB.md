@@ -17,11 +17,13 @@ The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](ht
 5. run the operating system [The operating system Centos7] by entering the login: *root* and Password *centos*
 ## login using *SSH*:
 When a secure SSH connection is established, a shell session will be started, and you will be able to manipulate the server by typing commands within the client on your local computer.
-1. 
-Ping 132.195.109.26
-http://132.195.109.26
+1. check the IP address of the Zedboard in your terminal`ping 132.195.109.26`, if it is responding, you should get a message as the following 
+> PING 132.195.109.26 (132.195.109.26) 56(84) bytes of data. <br />
+64 bytes from 132.195.109.26: icmp_seq=1 ttl=64 time=0.173 ms <br />
+64 bytes from 132.195.109.26: icmp_seq=2 ttl=64 time=0.200 ms <br />
+64 bytes from 132.195.109.26: icmp_seq=3 ttl=64 time=0.170 ms <br />
+2. Run `ssh root@132.195.109.26`.
 
-Note the port number listed for /dev/ttyUSB* or /dev/ttyACM*. The port number is represented with * here.
 # Documentation
 1. [zynq-setup-flow-vivado](https://de.slideshare.net/shtaxxx/debian-linux-on-zynq-setup-flow-vivado-20154)
 
