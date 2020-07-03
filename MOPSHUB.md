@@ -5,15 +5,16 @@ Task:
 3. Send out all measurements to DCS control station.
 
 # Software: 
-**FPGA part**:
+**FPGA part**:<br />
 The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)
-**Processor part(with Linux system CentOS7):**
-1. Installing Miniconda Python:
+**Processor part(with Linux system CentOS7)**:<br />
+1. **Installing Miniconda Python**:<br />
 First: Download and install Miniconda by following this link:[Miniconda installer archive](https://repo.anaconda.com/miniconda/)
 Note: We strongly recommend installing armv7l version which is suitable for 32 bit processor [e.g [Miniconda3-3.16.0-Linux-armv7l.sh](https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh)].
 <pre><code>bash https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh
 Source ~/.bashrc
 conda config --add channels rpi</code></pre>
+
 
 # Running the Linux system
 *On CentOS7*:
