@@ -5,15 +5,22 @@ Task:
 3. Send out all measurements to DCS control station.
 
 # Software: 
+**FPGA part**:
 The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)
+**Processor part(with Linux system CentOS7):**
+1. Installing Miniconda Python:
+First: Download and install Miniconda by following this link:[Miniconda installer archive](https://repo.anaconda.com/miniconda/)
+Note: We strongly recommend installing armv7l version which is suitable for 32 bit processor [e.g [Miniconda3-3.16.0-Linux-armv7l.sh](https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh)].
+<pre><code>bash https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh
+Source ~/.bashrc
+conda config --add channels rpi</code></pre>
 
 # Running the Linux system
 *On CentOS7*:
 ## login using [picocom-minimal dumb-terminal](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) emulation program: 
 1. Find Port Number on Linux by Opening a terminal and type: `ls -l /dev/ttyA*`.
-2. Use [picocom-minimal dumb-terminal](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) emulation program as an interactive tool to login. Run:
-<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
-*Note*: the port number in my case here is `/dev/ttyACM0`.
+2. Use [picocom-minimal dumb-terminal](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
+**Note**: the port number in my case here is `/dev/ttyACM0`.
 3. Start the application by running the command<pre><code>go addr - start</code></pre>
 5. run the operating system [The operating system Centos7] by entering the login: *root* and Password *centos*
 ## login using *SSH*:
