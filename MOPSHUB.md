@@ -6,7 +6,8 @@ Task:
 
 # Software: 
 **FPGA part**:<br />
-The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)
+The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)<br />
+
 **Processor part(with Linux system CentOS7)**:<br />
 We are running a **On CentOS7** Linux system on the processor part of the board
 1. **Installing Miniconda Python**:<br />
