@@ -66,8 +66,7 @@ mmc0 is current device</code></pre>
 Part	Start Sector	Num Sectors	UUID		Type
   1	2048      	204800    	d4bec3a6-01	06 Boot
   2	206848    	30909440  	d4bec3a6-02	83</code></pre>
-For example: <br />
-<pre><code>ls mmc 0:2 #To access  partition 2 On device 0</code></pre>
+**For example**:<pre><code>ls mmc 0:2 #To access  partition 2 On device 0</code></pre>
 
 3. Start the application by running the command<pre><code>go addr - start</code></pre>
 4. Run the operating system [The operating system Centos7]:
