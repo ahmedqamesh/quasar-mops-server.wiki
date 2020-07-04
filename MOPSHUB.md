@@ -11,24 +11,25 @@ The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](ht
 We are running a **On CentOS7** Linux system on the processor part of the board
 1. **Installing Miniconda Python**:<br />
 * Download and install Miniconda by following this link:[Miniconda installer archive](https://repo.anaconda.com/miniconda/)
-Note: We strongly recommend installing armv7l version which is suitable for 32 bit processor [e.g [Miniconda3-3.16.0-Linux-armv7l.sh](https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh)].
-<pre><code>wget https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh
-bash Miniconda3-3.16.0-Linux-armv7l.sh -p $HOME/Installation/miniconda</code></pre>If the directory<code>$HOME/Installation/miniconda</code>already exists, add the optional argument<code>-p</code> is to define the installation prefix/path.
-
-After you the installation is done, Open a console and type one by one:<pre><code>conda update conda
+Note: We strongly recommend installing armv7l version which is suitable for 32 bit processor [e.g [Miniconda3-3.16.0-Linux-armv7l.sh](https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh)].<pre><code>wget https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh
+bash Miniconda3-3.16.0-Linux-armv7l.sh -p $HOME/Installation/miniconda</code></pre>If the directory<code>$HOME/Installation/miniconda</code>already exists, add the optional argument<code>-p</code> is to define the installation <code>prefix/path</code>.<br />
+After the installation is done, Open a console and type one by one:<pre><code>conda update conda
 conda update all</code></pre> conda is now installed!
 To install a new package<pre><code>conda install [package name]</code></pre>
-*  **Installing Python Packages using Minconda**
-First: we need to add the [Berryconda](https://github.com/jjhelmus/berryconda) package manager by jjhelmus (kind of an up-to-date version of the armv7l version of Miniconda) this will help installing missing packages in **linux-armv7l** channels using the command<pre><code>conda config --add channels rpi</code></pre>
-<pre>conda install python=3.6 bitarray contextlib2 cython ipython matplotlib mock nose numba numpy pyqt pyserial pytables pyyaml pyzmq qtpy scipy</pre>
+*  **Installing Python Packages using Minconda**<br />
+First: we need to add the [Berryconda](https://github.com/jjhelmus/berryconda) package manager by jjhelmus (kind of an up-to-date version of the armv7l version of Miniconda) this will help installing missing packages in **linux-armv7l** channels using the command<pre><code>conda config --add channels rpi</code></pre>Now the next libraries are required:<pre><code>conda install python=3.6 bitarray contextlib2 cython ipython matplotlib mock nose numba numpy pyqt pyserial pytables pyyaml pyzmq qtpy scipy</code></pre>
+
+
 2. **Installing Pip Package**
 Once you’ve confirmed that Python is correctly installed, you can proceed with installing Pip.
 * Download [get-pip.py](https://bootstrap.pypa.io/get-pip.py) to a folder on your computer.
 * Open a command prompt and navigate to the folder containing get-pip.py.
 * Run the following command:<pre><code>python get-pip.py</code></pre>Pip is now installed!
 To install a new package<pre>pip install [package name]</pre>
-* **Installing Python Packages**
-<pre>pip install lxml tqdm kafe seaborn aenum verboselogs qtawesome coloredlogs termcolor progressbar-latest pyvisa pyvisa-py pyqtgraph</pre>
+* **Installing Python Packages**<pre>pip install lxml tqdm kafe seaborn aenum verboselogs qtawesome coloredlogs termcolor progressbar-latest pyvisa pyvisa-py pyqtgraph</pre>
+
+
+
 ## login using *SSH*:
 When a secure SSH connection is established, a shell session will be started, and you will be able to manipulate the server by typing commands within the client on your local computer.
 1. check the IP address of the Zedboard in your terminal`ping 132.195.109.26`, if it is responding, you should get a message as the following 
@@ -57,9 +58,7 @@ High Capacity: Yes
 Capacity: 14.8 GiB
 Bus Width: 4-bit
 Erase Group Size: 512 Bytes</code></pre>
-
-* To Open a device(interface): 
-<pre><code>mmc dev # show or set current mmc device
+* To Open a device(interface):<pre><code>mmc dev # show or set current mmc device
 switch to partitions #0, OK
 mmc0 is current device</code></pre>
 
