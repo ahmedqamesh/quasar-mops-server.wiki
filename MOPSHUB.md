@@ -19,7 +19,7 @@ After you the installation is done, Open a console and type one by one:<pre><cod
 conda update all</code></pre> conda is now installed!
 To install a new package<pre><code>conda install [package name]</code></pre>
 *  **Installing Python Packages using Minconda**
-First: we need to add the [Berryconda](https://github.com/jjhelmus/berryconda) package manager by jjhelmus (kind of an up-to-date version of the armv7l version of Miniconda) this will help installing missing packages in linux-armv7l channels using the command<pre><code>conda config --add channels rpi</code></pre>
+First: we need to add the [Berryconda](https://github.com/jjhelmus/berryconda) package manager by jjhelmus (kind of an up-to-date version of the armv7l version of Miniconda) this will help installing missing packages in **linux-armv7l** channels using the command<pre><code>conda config --add channels rpi</code></pre>
 <pre>conda install python=3.6 bitarray contextlib2 cython ipython matplotlib mock nose numba numpy pyqt pyserial pytables pyyaml pyzmq qtpy scipy</pre>
 2. **Installing Pip Package**
 Once you’ve confirmed that Python is correctly installed, you can proceed with installing Pip.
@@ -43,8 +43,7 @@ When a secure SSH connection is established, a shell session will be started, an
 2. Use [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
 **Note**: the port number in my case here is `/dev/ttyACM0`.
 There are several commands that can be used to display info about the device itself
-*  list  available devices?
-<pre><code>mmc list
+*  list  available devices<pre><code>mmc list
 sdhci@e0100000: 0 (SD)
 mmc info - display info of the current MMC device
 Device: sdhci@e0100000
