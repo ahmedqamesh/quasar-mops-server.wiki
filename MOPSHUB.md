@@ -8,22 +8,41 @@ Task:
 **FPGA part**:<br />
 The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)
 **Processor part(with Linux system CentOS7)**:<br />
+We are running a **On CentOS7** Linux system on the processor part of the board
 1. **Installing Miniconda Python**:<br />
-First: Download and install Miniconda by following this link:[Miniconda installer archive](https://repo.anaconda.com/miniconda/)
+* Download and install Miniconda by following this link:[Miniconda installer archive](https://repo.anaconda.com/miniconda/)
 Note: We strongly recommend installing armv7l version which is suitable for 32 bit processor [e.g [Miniconda3-3.16.0-Linux-armv7l.sh](https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh)].
-<pre><code>bash https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh
-Source ~/.bashrc
-conda config --add channels rpi</code></pre>
+<pre><code>wget https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh
+bash Miniconda3-3.16.0-Linux-armv7l.sh -p $HOME/Installation/miniconda</code></pre>If the directory<code>$HOME/Installation/miniconda</code>already exists, add the optional argument<code>-p</code> is to define the installation prefix/path.
+
+After you the installation is done, Open a console and type one by one:<pre><code>conda update conda
+conda update all</code></pre> conda is now installed!
+To install a new package<pre><code>conda install [package name]</code></pre>
+*  **Installing Python Packages using Minconda**
+First: we need to add the [Berryconda](https://github.com/jjhelmus/berryconda) package manager by jjhelmus (kind of an up-to-date version of the armv7l version of Miniconda) this will help installing missing packages in linux-armv7l channels using the command<pre><code>conda config --add channels rpi</code></pre>
+<pre>conda install python=3.6 bitarray contextlib2 cython ipython matplotlib mock nose numba numpy pyqt pyserial pytables pyyaml pyzmq qtpy scipy</pre>
+2. **Installing Pip Package**
+Once you’ve confirmed that Python is correctly installed, you can proceed with installing Pip.
+* Download "get-pip.py":https://bootstrap.pypa.io/get-pip.py to a folder on your computer.
+* Open a command prompt and navigate to the folder containing get-pip.py.
+* Run the following command:<pre><code>python get-pip.py</code></pre>Pip is now installed!
+To install a new package<pre>pip install [package name]</pre>
+* **Installing Python Packages**
+<pre>pip install lxml tqdm kafe seaborn aenum verboselogs qtawesome coloredlogs termcolor progressbar-latest pyvisa pyvisa-py pyqtgraph</pre>
 
 
-# Running the Linux system
-*On CentOS7*:
+
+
 ## login using [picocom-minimal dumb-terminal](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) emulation program: 
 1. Find Port Number on Linux by Opening a terminal and type: `ls -l /dev/ttyA*`.
 2. Use [picocom-minimal dumb-terminal](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
 **Note**: the port number in my case here is `/dev/ttyACM0`.
 3. Start the application by running the command<pre><code>go addr - start</code></pre>
-5. run the operating system [The operating system Centos7] by entering the login: *root* and Password *centos*
+Run as 
+4. Run the operating system [The operating system Centos7]:
+a. you can login as a **root** user :<br/>
+by entering the login: **root** and Password **centos**
+b. as a normal user, in that case you will need to create your user name [e.g **dcs**] and password from the root login (RECOMMENDED)
 ## login using *SSH*:
 When a secure SSH connection is established, a shell session will be started, and you will be able to manipulate the server by typing commands within the client on your local computer.
 1. check the IP address of the Zedboard in your terminal`ping 132.195.109.26`, if it is responding, you should get a message as the following 
