@@ -31,10 +31,9 @@ To install a new package<pre>pip install [package name]</pre>
 * **Installing Python Packages**
 <pre>pip install lxml tqdm kafe seaborn aenum verboselogs qtawesome coloredlogs termcolor progressbar-latest pyvisa pyvisa-py pyqtgraph</pre>
 
-
-## login using [picocom](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html)minimal dumb-terminal emulation program: 
+## login using [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program: 
 1. Find Port Number on Linux by Opening a terminal and type: `ls -l /dev/ttyA*`.
-2. Use [picocom-minimal dumb-terminal](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
+2. Use [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
 **Note**: the port number in my case here is `/dev/ttyACM0`.
 3. Start the application by running the command<pre><code>go addr - start</code></pre>
 4. Run the operating system [The operating system Centos7]:
