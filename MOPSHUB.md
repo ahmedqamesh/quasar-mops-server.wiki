@@ -7,8 +7,7 @@ Task:
 # Software: 
 **FPGA part**:<br />
 The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)<br />
-
-**Processor part(with Linux system CentOS7)**:<br />
+**Processor part(with Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7l)**:<br />
 We are running a **On CentOS7** Linux system on the processor part of the board
 1. **Installing Miniconda Python**:<br />
 * Download and install Miniconda by following this link:[Miniconda installer archive](https://repo.anaconda.com/miniconda/)
@@ -30,16 +29,6 @@ Once you’ve confirmed that Python is correctly installed, you can proceed with
 To install a new package<pre>pip install [package name]</pre>
 * **Installing Python Packages**
 <pre>pip install lxml tqdm kafe seaborn aenum verboselogs qtawesome coloredlogs termcolor progressbar-latest pyvisa pyvisa-py pyqtgraph</pre>
-
-## login using [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program: 
-1. Find Port Number on Linux by Opening a terminal and type: `ls -l /dev/ttyA*`.
-2. Use [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
-**Note**: the port number in my case here is `/dev/ttyACM0`.
-3. Start the application by running the command<pre><code>go addr - start</code></pre>
-4. Run the operating system [The operating system Centos7]:
-a. you can login as a **root** user :<br/>
-by entering the login: **root** and Password **centos**
-b. as a normal user, in that case you will need to create your user name [e.g **dcs**] and password from the root login (RECOMMENDED)
 ## login using *SSH*:
 When a secure SSH connection is established, a shell session will be started, and you will be able to manipulate the server by typing commands within the client on your local computer.
 1. check the IP address of the Zedboard in your terminal`ping 132.195.109.26`, if it is responding, you should get a message as the following 
@@ -48,6 +37,46 @@ When a secure SSH connection is established, a shell session will be started, an
 64 bytes from 132.195.109.26: icmp_seq=2 ttl=64 time=0.200 ms <br />
 64 bytes from 132.195.109.26: icmp_seq=3 ttl=64 time=0.170 ms <br />
 2. Run `ssh root@132.195.109.26`.
+
+## login using [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program: 
+1. Find Port Number on Linux by Opening a terminal and type: `ls -l /dev/ttyA*`.
+2. Use [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
+**Note**: the port number in my case here is `/dev/ttyACM0`.
+There are several commands that can be used to display info about the device itself
+*  list  available devices?
+<pre><code>mmc list
+sdhci@e0100000: 0 (SD)
+mmc info - display info of the current MMC device
+Device: sdhci@e0100000
+Manufacturer ID: 3
+OEM: 5344
+Name: SL16G 
+Tran Speed: 50000000
+Rd Block Len: 512
+SD version 3.0
+High Capacity: Yes
+Capacity: 14.8 GiB
+Bus Width: 4-bit
+Erase Group Size: 512 Bytes</code></pre>
+
+* To Open a device(interface): 
+<pre><code>mmc dev # show or set current mmc device
+switch to partitions #0, OK
+mmc0 is current device</code></pre>
+
+* Lists available partition on current mmc device<pre><code>mmc part
+Part	Start Sector	Num Sectors	UUID		Type
+  1	2048      	204800    	d4bec3a6-01	06 Boot
+  2	206848    	30909440  	d4bec3a6-02	83</code></pre>
+For example: <br />
+<pre><code>ls mmc 0:2 #To access  partition 2 On device 0</code></pre>
+
+3. Start the application by running the command<pre><code>go addr - start</code></pre>
+4. Run the operating system [The operating system Centos7]:
+a. you can login as a **root** user :<br/>
+by entering the login: **root** and Password **centos**
+b. as a normal user, in that case you will need to create your user name [e.g **dcs**] and password from the root login (RECOMMENDED)
+
 
 # Documentation
 1. [zynq-setup-flow-vivado](https://de.slideshare.net/shtaxxx/debian-linux-on-zynq-setup-flow-vivado-20154)
