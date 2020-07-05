@@ -3,7 +3,7 @@ Task:
 1. Control the readout of the MOPS chips. 
 2. Aggregate measurements from the MOPS chips. 
 3. Send out all measurements to DCS control station.
-## login using *SSH*:
+## login using *SSH* as a root user.:
 When a secure SSH connection is established, a shell session will be started, and you will be able to manipulate the server by typing commands within the client on your local computer.
 1. check the IP address of the Zedboard in your terminal`ping 132.195.109.26`, if it is responding, you should get a message as the following 
 > PING 132.195.109.26 (132.195.109.26) 56(84) bytes of data. <br />
