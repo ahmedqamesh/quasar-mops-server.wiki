@@ -9,7 +9,10 @@ Task:
 The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)<br />
 **Processor part(with Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7l)**:<br />
 We are running a **On CentOS7** Linux system on the processor part of the board
-1. **Installing Miniconda Python**:<br />
+1. **Update the environment**:<br />
+In order to make sure that we are working with the most up to date environment possible in terms of our packages, we can run the following command.<pre><code>yum update -y</code></pre><br />
+
+2. **Installing Miniconda Python**:<br />
 * Download and install Miniconda by following this link:[Miniconda installer archive](https://repo.anaconda.com/miniconda/)
 Note: We strongly recommend installing armv7l version which is suitable for 32 bit processor [e.g [Miniconda3-3.16.0-Linux-armv7l.sh](https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh)].<pre><code>wget https://repo.anaconda.com/miniconda/Miniconda3-3.16.0-Linux-armv7l.sh
 bash Miniconda3-3.16.0-Linux-armv7l.sh -p $HOME/Installation/miniconda</code></pre>If the directory<code>$HOME/Installation/miniconda</code>already exists, add the optional argument<code>-p</code> is to define the installation <code>prefix/path</code>.<br />
@@ -19,8 +22,7 @@ To install a new package<pre><code>conda install [package name]</code></pre>
 *  **Installing Python Packages using Minconda**<br />
 First: we need to add the [Berryconda](https://github.com/jjhelmus/berryconda) package manager by jjhelmus (kind of an up-to-date version of the armv7l version of Miniconda) this will help installing missing packages in **linux-armv7l** channels using the command<pre><code>conda config --add channels rpi</code></pre>Now the next libraries are required:<pre><code>conda install python=3.6 bitarray contextlib2 cython ipython matplotlib mock nose numba numpy pyqt pyserial pytables pyyaml pyzmq qtpy scipy</code></pre>
 
-
-2. **Installing Pip Package**
+3. **Installing Pip Package**
 Once you’ve confirmed that Python is correctly installed, you can proceed with installing Pip.
 * Download [get-pip.py](https://bootstrap.pypa.io/get-pip.py) to a folder on your computer.
 * Open a command prompt and navigate to the folder containing get-pip.py.
