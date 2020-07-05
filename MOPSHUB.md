@@ -17,29 +17,30 @@ When a secure SSH connection is established, a shell session will be started, an
 2. Use [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
 **Note**: the port number in my case here is `/dev/ttyACM0`.
 There are several commands that can be used to display info about the device itself
-*  list  available devices<pre><code>mmc list
-sdhci@e0100000: 0 (SD)
-mmc info - display info of the current MMC device
-Device: sdhci@e0100000
-Manufacturer ID: 3
-OEM: 5344
-Name: SL16G 
-Tran Speed: 50000000
-Rd Block Len: 512
-SD version 3.0
-High Capacity: Yes
-Capacity: 14.8 GiB
-Bus Width: 4-bit
-Erase Group Size: 512 Bytes</code></pre>
-* To Open a device(interface):<pre><code>mmc dev # show or set current mmc device
-switch to partitions #0, OK
-mmc0 is current device</code></pre>
+*  list  available devices<pre><code>mmc list</code></pre>
+> sdhci@e0100000: 0 (SD) <br />
+mmc info - display info of the current MMC device <br />
+Device: sdhci@e0100000 <br />
+Manufacturer ID: 3 <br />
+OEM: 5344 <br />
+Name: SL16G  <br />
+Tran Speed: 50000000 <br />
+Rd Block Len: 512 <br />
+SD version 3.0 <br />
+High Capacity: Yes <br />
+Capacity: 14.8 GiB <br />
+Bus Width: 4-bit <br />
+Erase Group Size: 512 Bytes <br />
+* To Open a device(interface) you need to show or set current mmc device:<pre><code>mmc dev</code></pre>
+> switch to partitions #0, OK <br />
+mmc0 is current device <br />
 
-* Lists available partition on current mmc device<pre><code>mmc part
-Part	Start Sector	Num Sectors	UUID		Type
-  1	2048      	204800    	d4bec3a6-01	06 Boot
-  2	206848    	30909440  	d4bec3a6-02	83</code></pre>
-**For example**:<pre><code>ls mmc 0:2 #To access  partition 2 On device 0</code></pre>
+* Lists available partition on current mmc device<pre><code>mmc part</code></pre>
+> Part	Start Sector	Num Sectors	UUID		Type <br />
+  1	2048      	204800    	d4bec3a6-01	06 Boot <br />
+  2	206848    	30909440  	d4bec3a6-02	83 <br /> 
+
+**For example**: To access  partition 2 On device 0 use<pre><code>ls mmc 0:2</code></pre>
 
 3. Start the application by running the command<pre><code>go addr - start</code></pre>
 4. Run the operating system [The operating system Centos7]:
