@@ -72,7 +72,7 @@ First: we need to add the [Berryconda](https://github.com/jjhelmus/berryconda) p
 
 3. **Installing Pip Package**
 Once you’ve confirmed that Python is correctly installed, you can proceed with installing Pip.
-* Download [get-pip.py](https://bootstrap.pypa.io/get-pip.py) to a folder on your computer.
+* Download [get-pip.py](https://bootstrap.pypa.io/get-pip.py) to a folder on your computer [Alternatively, <code>you can use curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"</code> ].
 * Open a command prompt and navigate to the folder containing get-pip.py.
 * Run the following command:<pre><code>python get-pip.py</code></pre>Pip is now installed!
 To install a new package<pre>pip install [package name]</pre>
