@@ -43,7 +43,8 @@ b. Login as a normal user, in that case you will need to create a user name [e.g
 # Software: 
 **FPGA part**:<br />
 The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)<br />
-**Processor part(with Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7l)**:<br />
+**Processor part (with Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7 [32 bit])**:<br />
+(Note: To see whether your system supports 64-bit binaries, check the kernel architecture using <code>uname -m</code>or to find the processor model in <code>vi /proc/cpuinfo </code>)<br />
 We are running a **On CentOS7** Linux system on the processor part of the board
 1. **Installing yum Libraries**
 yum is the primary tool for getting, installing, deleting, querying, and managing Red Hat Enterprise Linux RPM software packages from official Red Hat software repositories, as well as other third-party repositories.
