@@ -17,7 +17,7 @@ When a secure SSH connection is established, a shell session will be started, an
 2. Use [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
 **Note**: the port number in my case here is `/dev/ttyACM0`.
 There are several commands that can be used to display info about the device itself
-*  list  available devices<pre><code>mmc list</code></pre>
+*  list  available devices<code>mmc list</code><br />
 > sdhci@e0100000: 0 (SD) <br />
 mmc info - display info of the current MMC device <br />
 Device: sdhci@e0100000 <br />
@@ -31,22 +31,14 @@ High Capacity: Yes <br />
 Capacity: 14.8 GiB <br />
 Bus Width: 4-bit <br />
 Erase Group Size: 512 Bytes <br />
-* To Open a device(interface) you need to show or set current mmc device:<pre><code>mmc dev</code></pre>
-> switch to partitions #0, OK <br />
-mmc0 is current device <br />
-
-* Lists available partition on current mmc device<pre><code>mmc part</code></pre>
-> Part	Start Sector	Num Sectors	UUID		Type <br />
-  1	2048      	204800    	d4bec3a6-01	06 Boot <br />
-  2	206848    	30909440  	d4bec3a6-02	83 <br /> 
-
-**For example**: To access  partition 2 On device 0 use<pre><code>ls mmc 0:2</code></pre>
-
+* To Open a device(interface) you need to show or set current mmc device:<code>mmc dev</code><br />
+* Lists available partition on current mmc device<code>mmc part</code><br />
+* To access  partition 2 On device 0 use<code>ls mmc 0:2</code><br />
 3. Start the application by running the command<pre><code>go addr - start</code></pre>
-4. Run the operating system [The operating system Centos7]:
-a. you can login as a **root** user :<br/>
+4. **Run the operating system [Centos7]:**<br/>
+a. Login as a **root** user :<br/>
 by entering the login: **root** and Password **centos**
-b. as a normal user, in that case you will need to create your user name [e.g **dcs**] and password from the root login (RECOMMENDED)
+b. Login as a normal user, in that case you will need to create a user name [e.g **dcs**] and password from the root login (**RECOMMENDED**)
 
 # Software: 
 **FPGA part**:<br />
