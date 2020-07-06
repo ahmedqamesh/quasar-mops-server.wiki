@@ -41,7 +41,7 @@ b. Login as a normal user, in that case you will need to create a user name [e.g
 # Software: 
 **FPGA part**:<br />
 The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)<br />
-**Processor part (with Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7 [32 bit])**:<br />
+**Processor part (with Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7l [32 bit])**:<br />
 (Note: To see whether your system supports 64-bit binaries, check the kernel architecture using <code>uname -m</code>or to find the processor model in <code>vi /proc/cpuinfo</code>)<br />
 We are running a **On CentOS7** Linux system on the processor part of the board
 1. **Installing yum Libraries**
@@ -71,4 +71,3 @@ To install a new package<pre>pip install [package name]</pre>
 * **Installing Python Packages**<pre>pip install lxml tqdm kafe seaborn aenum verboselogs qtawesome coloredlogs termcolor progressbar-latest pyvisa pyvisa-py pyqtgraph</pre>
 # Documentation
 1. [zynq-setup-flow-vivado](https://de.slideshare.net/shtaxxx/debian-linux-on-zynq-setup-flow-vivado-20154)
-
