@@ -8,8 +8,6 @@ When a secure SSH connection is established, a shell session will be started, an
 1. check the IP address of the Zedboard in your terminal`ping 132.195.109.26`, if it is responding, you should get a message as the following 
 > PING 132.195.109.26 (132.195.109.26) 56(84) bytes of data. <br />
 64 bytes from 132.195.109.26: icmp_seq=1 ttl=64 time=0.173 ms <br />
-64 bytes from 132.195.109.26: icmp_seq=2 ttl=64 time=0.200 ms <br />
-64 bytes from 132.195.109.26: icmp_seq=3 ttl=64 time=0.170 ms <br />
 2. Run `ssh root@132.195.109.26`.
 
 ## login using [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program: 
@@ -19,7 +17,7 @@ When a secure SSH connection is established, a shell session will be started, an
 There are several commands that can be used to display info about the device itself
 *  list  available devices<code>mmc list</code><br />
 > sdhci@e0100000: 0 (SD) <br />
-mmc info - display info of the current MMC device <br />
+mmc info - display info of the current MMC device<br />
 Device: sdhci@e0100000 <br />
 Manufacturer ID: 3 <br />
 OEM: 5344 <br />
@@ -44,7 +42,7 @@ b. Login as a normal user, in that case you will need to create a user name [e.g
 **FPGA part**:<br />
 The CAN logic for the CAN communication on the FPGA is avalable on  [MOPSHub](https://gitlab.cern.ch/Wuppertal/mopshub)<br />
 **Processor part (with Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7 [32 bit])**:<br />
-(Note: To see whether your system supports 64-bit binaries, check the kernel architecture using <code>uname -m</code>or to find the processor model in <code>vi /proc/cpuinfo </code>)<br />
+(Note: To see whether your system supports 64-bit binaries, check the kernel architecture using <code>uname -m</code>or to find the processor model in <code>vi /proc/cpuinfo</code>)<br />
 We are running a **On CentOS7** Linux system on the processor part of the board
 1. **Installing yum Libraries**
 yum is the primary tool for getting, installing, deleting, querying, and managing Red Hat Enterprise Linux RPM software packages from official Red Hat software repositories, as well as other third-party repositories.
