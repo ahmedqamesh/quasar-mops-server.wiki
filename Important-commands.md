@@ -1,5 +1,6 @@
 There are several commands that can be used to display info about the device itself (Before logging in into the Linux system)
-*  list  available devices<code>mmc list</code><br />
+* Lets list all the can connected<code>ip addr</code>
+* List  available devices<code>mmc list</code><br />
 > sdhci@e0100000: 0 (SD) <br />
 mmc info - display info of the current MMC device<br />
 Device: sdhci@e0100000 <br />
