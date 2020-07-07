@@ -1,13 +1,14 @@
-## login using *SSH* as a root user.:
+## Login using *SSH* as a root user.:
 When a secure SSH connection is established, a shell session will be started, and you will be able to manipulate the server by typing commands within the client on your local computer.
 1. check the IP address of the Zedboard in your terminal`ping 132.195.109.26`, if it is responding, you should get a message as the following 
 > PING 132.195.109.26 (132.195.109.26) 56(84) bytes of data. <br />
 64 bytes from 132.195.109.26: icmp_seq=1 ttl=64 time=0.173 ms <br />
 2. Run `ssh root@132.195.109.26`.
 
-## login using [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program: 
+## Login using [picocom](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html)
+[picocom](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html)  is a minimal dumb-terminal emulation program.
 1. Find Port Number on Linux by Opening a terminal and type: `ls -l /dev/ttyA*`.
-2. Use [picocom-](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) minimal dumb-terminal emulation program as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
+2. Use [picocom](https://centos.pkgs.org/7/epel-x86_64/picocom-2.2-2.el7.x86_64.rpm.html) as an interactive tool to login. Run:<pre><code>sudo picocom /dev/ttyACM0 -b 115200 -l -r</code></pre>
 **Note**: the port number in my case here is `/dev/ttyACM0`.
 3. Start the application by running the command<pre><code>go addr - start</code></pre>
 4. **Run the operating system [Centos7]:**<br/>
