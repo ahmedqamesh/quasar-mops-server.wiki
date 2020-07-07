@@ -11,8 +11,11 @@
 * Additional hardware: Single Chip/ Needle Probe Card, Displayport-to-SMA adapter card etc.
 
 **Firmware**<br/>
-* Firmware download of stable releases.
+* [Firmware download](https://gitlab.cern.ch/Wuppertal/mopshub) of stable releases.
 * Development versions can be used to test new features before they are implemented in the next stable release.
 * Firmware manager can be used to compile and flash firmware in a convenient shell environment.
 
 **Installation**<br/>
+
+**Special topics**<br/>
+* [Important commands](https://github.com/ahmedqamesh/quasar-mops-server/wiki/Important-commands) to display info about the device itself
