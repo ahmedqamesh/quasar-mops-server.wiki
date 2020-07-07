@@ -1,5 +1,5 @@
-Quasar framework requires some dependencies which are described in details at [Quasar dependencies](https://htmlpreview.github.io/?https://github.com/quasar-team/quasar/blob/master/Documentation/quasar.html)<br />
-before building the libraries, one needs to  check the exact kernel architecture of the device using <code>uname -m</code>or to find the processor model in <code>vi /proc/cpuinfo</code> **For example**: The processor part of the used ZedBoard has a  **Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7hl-32**:<br />
+Quasar framework requires some dependencies which are described in details at [Quasar dependencies](https://htmlpreview.github.io/?https://github.com/quasar-team/quasar/blob/master/Documentation/quasar.html).<br />
+Before building the libraries, one needs to  check the exact kernel architecture of the device using <code>uname -m</code>or to find the processor model in <code>vi /proc/cpuinfo</code><br /> **For example**: The processor part of the used ZedBoard has a  **Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7hl-32**:<br />
 
 ## For **CentOS** Users (x86_64 or _32):
 1. Get [Eclipse](www.eclipse.org), preferably the C/C++ Developers version (e.g. https://www.eclipse.org/downloads/)
