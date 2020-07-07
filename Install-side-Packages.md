@@ -3,7 +3,6 @@ yum is the primary tool for getting, installing, deleting, querying, and managin
 * **Update the environment**:<br />
 In order to make sure that we are working with the most up to date environment possible in terms of our packages, we can run the following command<pre><code>yum update -y</code></pre>
 
-
 2. **Installing Pip Package**
 Once you’ve confirmed that Python is correctly installed, you can proceed with installing Pip.
 * Download [get-pip.py](https://bootstrap.pypa.io/get-pip.py) to a folder on your computer [Alternatively, <code>you can use curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"</code> ].
