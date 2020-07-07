@@ -24,7 +24,7 @@ vi ifcfg-eth0</code><pre />
 * add the following lines<pre><code>DEVICE=eth0
 BOOTPROTO=dhcp
 ONBOOT=yes
-</code><pre />
+</code><pre/>
 * Update the configurations, by typing the following lines in the terminal<pre><code>ifdown eth0
 ifup eth0
-Ifconfig</code><pre />
+Ifconfig</code><pre/>
