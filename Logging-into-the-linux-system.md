@@ -17,7 +17,7 @@ by entering the login: **root** and Password **centos**
 b. Login as a normal user, in that case you will need to create a user name [e.g **dcs**] and password from the root login (**RECOMMENDED**)
 
 ## Important commands:
-There are several commands that can be used to display info about the device itself
+There are several commands that can be used to display info about the device itself (Before logging in into the Linux system)
 *  list  available devices<code>mmc list</code><br />
 > sdhci@e0100000: 0 (SD) <br />
 mmc info - display info of the current MMC device<br />
