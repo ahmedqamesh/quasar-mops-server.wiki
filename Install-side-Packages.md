@@ -10,7 +10,7 @@ Once you’ve confirmed that Python is correctly installed, you can proceed with
 * Open a command prompt and navigate to the folder containing get-pip.py.
 * Run the following command:<pre><code>python get-pip.py</code></pre>Pip is now installed!
 To install a new package<pre>pip install [package name]</pre>
-* **Installing Python Packages**<pre>pip install lxml tqdm kafe seaborn aenum verboselogs qtawesome coloredlogs termcolor progressbar-latest pyvisa pyvisa-py pyqtgraph</pre>
+* **Installing Python Packages**<pre>pip install lxml http-parser tqdm kafe seaborn aenum verboselogs qtawesome coloredlogs termcolor progressbar-latest pyvisa pyvisa-py pyqtgraph</pre>
 # Documentation
 1. [zynq-setup-flow-vivado](https://de.slideshare.net/shtaxxx/debian-linux-on-zynq-setup-flow-vivado-20154)
 
