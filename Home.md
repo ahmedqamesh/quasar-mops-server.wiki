@@ -6,6 +6,9 @@
 
 ## Getting started
 **Hardware setup**<br/>
+* Readout hardware: General information about the different hardware platforms and their setup.
+* Readout hardware configuration: How to use the IP address, JTAG, flash memory etc
+* Additional hardware: Single Chip/ Needle Probe Card, Displayport-to-SMA adapter card etc.
 
 **Firmware**<br/>
 * Firmware download of stable releases.
