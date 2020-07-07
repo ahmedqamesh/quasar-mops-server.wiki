@@ -1,5 +1,3 @@
-The processor part of the used ZedBoard has a  **Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7hl-32**:<br /> 
-(**Note**: You can check the kernel architecture using <code>uname -m</code>or to find the processor model in <code>vi /proc/cpuinfo</code>)<br />
 1. **Installing yum Libraries**<br />
 yum is the primary tool for getting, installing, deleting, querying, and managing Red Hat Enterprise Linux RPM software packages from official Red Hat software repositories, as well as other third-party repositories.
 * **Update the environment**:<br />
