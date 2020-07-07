@@ -1,32 +1,26 @@
-# *Preparing the environment*
-Make sure all dependencies are installed See [Quick opcua server generation framework](https://htmlpreview.github.io/?https://github.com/quasar-team/quasar/blob/master/Documentation/quasar.html)
-For *CentOS*:
-## Get Eclipse:
-1. [Get Eclipse](www.eclipse.org), preferably the C/C++ Developers version (e.g. [Eclipse IDE ](https://www.eclipse.org/downloads/))
-2. install Eclipse add-ons for XML editors.
-## Prerequisites 
-1. Issue this to install software from the official CC7 RPM repos:<pre><code>sudo yum install gcc-c++ gdb  python-devel  python3-devel boost-devel boost-regex boost-program-options boost-signals jre cmake graphviz valgrind doxygen rpm-build subversion xsd openssl-devel libxml2-devel xerces-c-devel python2-pip libgit2 libgit2-devel</code></pre>
+Quasar framework requires some dependencies which are described in details at [Quasar dependencies](https://htmlpreview.github.io/?https://github.com/quasar-team/quasar/blob/master/Documentation/quasar.html)<br />
+before building the libraries, one needs to  check the exact kernel architecture of the device using <code>uname -m</code>or to find the processor model in <code>vi /proc/cpuinfo</code> **For example**: The processor part of the used ZedBoard has a  **Linux system CentOS7 Kernel 4.14.0-xilinx on an armv7hl-32**:<br />
 
-2. Installing CMake
+For **CentOS** Users (x86_64 or _32):
+1. Get [Eclipse](www.eclipse.org), preferably the C/C++ Developers version (e.g. https://www.eclipse.org/downloads/)
+Once installed, install Eclipse add-ons for XML editors.
+
+2. Issue this to install software from the official CC7 RPM repos:<pre><code>sudo yum install gcc-c++ gdb  python-devel  python3-devel boost-devel boost-regex boost-program-options boost-signals jre cmake graphviz valgrind doxygen rpm-build subversion xsd openssl-devel libxml2-devel xerces-c-devel python2-pip libgit2 libgit2-devel bzip2 libxslt-devel libevent-devel kdiff3 python-cffi libffi-devel </code></pre>
+
+3. Installing **CMake**:<br />.
 There are pre-compiled binaries available on the [Download](https://cmake.org/download/) page for some UNIX platforms. One may alternatively download and build CMake from source. The Download page provides source releases.<pre><code> wget https://github.com/Kitware/CMake/releases/download/v3.18.0-rc2/cmake-3.18.0-rc2.tar.gz
 tar xvfz cmake-3.18.0-rc2.tar.gz
 ./bootstrap --prefix=/path/to/build/directory
 sudo gmake
-make install</code></pre>(**Note**: the make install step is optional, cmake will run from the build directory.)
-
-3. Other yum  libraries and header files for developing applications<pre><code> sudo yum install bzip2 libxslt-devel libevent-devel python-cffi libffi-devel</code></pre>
+make install</code></pre>(**Note**: the make install step is optional, **cmake** will run from the build directory.)
 
 4. **Recommended Python libraries**
-* Ensure pip, setuptools, and wheel are up to date
-While pip alone is sufficient to install from pre-built binary archives, up to date copies of the **setuptools** and **wheel** projects are useful to ensure you can also install from source archives:<pre><code>python -m pip install --upgrade pip setuptools wheel</code></pre>
+* While pip alone is sufficient to install from pre-built binary archives, up to date copies of the **setuptools** and **wheel** projects are useful to ensure you can also install from source archives:<pre><code>python -m pip install --upgrade pip setuptools wheel</code></pre>
 *  Other requirements for quasar:<pre><code>sudo pip install enum34 pygit2==0.26.4 colorama Jinja2 lxml</code></pre>
-**WARNING:** the version of pygit2 should match the version of libgit2-devel! At the time of writing it was 0.26.4
+**WARNING:** the version of pygit2 should match the version of libgit2-devel! At the time of writing it was 0.26.4.
 
-5. Download [KDiff3](http://kdiff3.sourceforge.net/) program
-*  Unzip the downloaded file:`tar xvfz kdiff3-0.9.98.tar.gz`
-* from the KDiff3 source directory run: `./configure kde4` or `./configure qt4`.
-
-6. Download [astyle](https://sourceforge.net/projects/astyle/files/) program
+5. Install **Artistic Style** Libraries:
+* Download [astyle](https://sourceforge.net/projects/astyle/files/) program
 *  Unzip the downloaded file:`tar xvfz astyle_3.1_linux.tar.gz`
 * To build the console release version:`mkdir  as-gcc-exe
 cd  as-gcc-exe
@@ -41,9 +35,18 @@ cd  as-clang-java
 CXX=clang++  CC=clang  cmake  -DBUILD_JAVA_LIBS=1  ../
 make`
 
+For **CentOS** Users (x86_64 or _32):
+
+5. Download [KDiff3](http://kdiff3.sourceforge.net/) program
+*  Unzip the downloaded file:`tar xvfz kdiff3-0.9.98.tar.gz`
+* from the KDiff3 source directory run: `./configure kde4` or `./configure qt4`.
+
+
+
 7. If you have access to the UA SDK, install it (the evaluation version works fine). Quasar should work with UA SDK versions 1.3.2 up to 1.5.5. If you don't have the UA SDK, you can run Quasar with open62541, through open62541-compat module which is off-the-shelf available in Quasar. Documentation : ...
 
 8. Download [UaExpert](https://www.unified-automation.com/products/development-tools/uaexpert.html) for an universal test&dev tool for OPC-UA.
+
 
 # Cloning and building quasar project
 1. *Cloning quasar from github*<pre><code>git clone git@github.com:quasar-team/quasar.git -b v1.3.11 --recursive</code></pre>
