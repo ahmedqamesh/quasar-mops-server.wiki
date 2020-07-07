@@ -34,46 +34,18 @@ make`
 cd  as-clang-java
 CXX=clang++  CC=clang  cmake  -DBUILD_JAVA_LIBS=1  ../
 make`
+6. Download [UaExpert](https://www.unified-automation.com/products/development-tools/uaexpert.html) for an universal test&dev tool for OPC-UA.
 
-For **CentOS** Users (x86_64 or _32):
-
-5. Download [KDiff3](http://kdiff3.sourceforge.net/) program
+For **CentOS** Users (armv7hl-32):
+1. repeat the first 5 steps used in the first section (For **CentOS** Users (x86_64 or _32)). Some libraries will be missing during installation and we need to install in differently:  
+2. Install  [KDiff3](http://kdiff3.sourceforge.net/) program.
+* Download [KDiff3](http://kdiff3.sourceforge.net/) program
 *  Unzip the downloaded file:`tar xvfz kdiff3-0.9.98.tar.gz`
 * from the KDiff3 source directory run: `./configure kde4` or `./configure qt4`.
+3. 
 
 
 
-7. If you have access to the UA SDK, install it (the evaluation version works fine). Quasar should work with UA SDK versions 1.3.2 up to 1.5.5. If you don't have the UA SDK, you can run Quasar with open62541, through open62541-compat module which is off-the-shelf available in Quasar. Documentation : ...
-
-8. Download [UaExpert](https://www.unified-automation.com/products/development-tools/uaexpert.html) for an universal test&dev tool for OPC-UA.
 
 
-# Cloning and building quasar project
-1. *Cloning quasar from github*<pre><code>git clone git@github.com:quasar-team/quasar.git -b v1.3.11 --recursive</code></pre>
-2. *Create a quasar project*<pre><code>cd quasar
-./quasar.py create_project ~/tmp/opcua-server</code></pre>
 
-3. Now, create git repo , make initial commit of this project:<pre><code>cd ~/tmp/opcua-server
-git init .
-git add *
-git commit -a -m 'initial commit'</code></pre>
-4. *Configure the build and build it*
-We will use an open-source components for OPC-UA: the [open62541](https://open62541.org/doc/open62541-0.3.pdf) library and its 'adapter' library called [open62541-compat](https://github.com/quasar-team/open62541-compat). And for that we need to use a file called **build config**:<pre><code>cp ~/tmp/quasar/open62541_config.cmake .
-git add open62541_config.cmake
-./quasar.py set_build_config open62541_config.cmake
-./quasar.py enable_module open62541-compat v1.2.0</code></pre>
-
-5. Lets commit the changes till now<pre><code>git commit -a -m "adding Open62541 backend"</code></pre>
-
-6. Finally, let's build the server:<pre><code>./quasar.py build</code></pre>
-
-# **Run the quasar OPCUA server**:
-Run the following commands<pre><code>cd ~/tmp/opcua-server/build/bin
-./OpcUaServer</code></pre>
-
-# Rebuild the project from source
-1. clone the project from Github.
-2. clone the last version of quasar
-3. inside the quasar main directory run:<pre><code>./quasar.py upgrade_project ../quasar-mops-server</code></pre>
-4. git add open62541_config.cmake<pre><code>./quasar.py set_build_config open62541_config.cmake
-./quasar.py enable_module open62541-compat v1.2.0</code></pre>
