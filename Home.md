@@ -16,7 +16,7 @@
 * Firmware manager can be used to compile and flash firmware in a convenient shell environment.
 
 **Installation**<br/>
-* [Install side Packages](https://github.com/ahmedqamesh/quasar-mops-server/wiki/Install-side-Packages) for Quasar OPCUA
+* [Install Quasar dependencies](https://github.com/ahmedqamesh/quasar-mops-server/wiki/3.Installing-Quasar-dependencies) for Quasar OPCUA
 
 **Special topics**<br/>
 * [Important commands](https://github.com/ahmedqamesh/quasar-mops-server/wiki/Important-commands) to display info about the device itself
